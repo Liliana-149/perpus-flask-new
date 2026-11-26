@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Peminjaman - Perpustakaan{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Data Peminjaman</h2>
+        <p class="text-muted">Kelola transaksi peminjaman dan pengembalian buku.</p>
+    </div>
+
+    <a href="{{ url_for('peminjaman.tambah') }}" class="btn btn-primary">
+        + Tambah Peminjaman
+    </a>
+</div>
+
+<form method="GET" class="mb-3">
+    <div class="input-group">
+        <select name="status" class="form-select">
+            <option value="">Semua Status</option>
+            <option value="dipinjam" {% if status == 'dipinjam' %}selected{% endif %}>
+                Dipinjam
+            </option>
+            <option value="kembali" {% if status == 'kembali' %}selected{% endif %}>
+                Dikembalikan
+            </option>
+        </select>
+
+        <button type="submit" class="btn btn-outline-primary">
+            Filter
+        </button>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>No</th>
+                    <th>ID</th>
+                    <th>Nama Anggota</th>
+                    <th>Judul Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Tanggal Kembali</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in peminjaman %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.id_pinjam }}</td>
+                    <td>{{ item.nama }}</td>
+                    <td>{{ item.judul }}</td>
+                    <td>{{ item.tgl_pinjam }}</td>
+                    <td>{{ item.tgl_kembali or '-' }}</td>
+
+                    <td>
+                        {% if item.status|lower == 'dipinjam' %}
+                            <span class="badge bg-warning text-dark">Dipinjam</span>
+                        {% else %}
+                            <span class="badge bg-success">Dikembalikan</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.status|lower == 'dipinjam' %}
+                        <form method="POST"
+                              action="{{ url_for('peminjaman.kembali', id_pinjam=item.id_pinjam) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('Proses pengembalian buku ini?')">
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Kembalikan
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('peminjaman.hapus', id_pinjam=item.id_pinjam) }}"
+                              class="d-inline"
+                              onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center py-4">
+                        Belum ada data peminjaman.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

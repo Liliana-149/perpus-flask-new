@@ -1,0 +1,54 @@
+
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    color: #243b5a;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    padding: 16px 20px;
+}
+
+.btn {
+    border-radius: 7px;
+    padding: 8px 15px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.table th {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+footer {
+    color: #777;
+    border-top: 1px solid #e0e5ec;
+    background-color: #fff;
+}
